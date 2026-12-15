@@ -1,0 +1,4 @@
+# Third-party notices
+
+[Roboto Regular and Bold](https://github.com/googlefonts/roboto-2/tree/main/src/hinted) are distributed unmodified under the [Apache License 2.0](app/src/main/assets/Roboto-LICENSE.txt). The APK includes this licence in its assets.
+Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Location search: [GeoNames](https://www.geonames.org/) via Open-Meteo, CC BY 4.0. Temperatures are rounded and weather codes converted to labels and original artwork. The hosted free API is for non-commercial use and subject to [service terms](https://open-meteo.com/en/terms), including rate limits. Font: [Roboto](https://github.com/googlefonts/roboto-2), with upstream licence included in the APK. These third-party terms are separate from any licence applied to the application code.
