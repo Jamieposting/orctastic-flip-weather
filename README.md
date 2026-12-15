@@ -6,7 +6,7 @@ Orctastic Flip Weather is an independent, native Android home-screen widget insp
 
 ## Beta 0.2 (development)
 
-- Celsius, Fahrenheit, both units, or Jamie Mode (Fahrenheit 1 June–30 September; Celsius otherwise).
+- Celsius, Fahrenheit, both units, or Jamie Mode (Fahrenheit 1 May–31 October; Celsius otherwise).
 - Custom skin: independent panel and digit colours using RGB sliders or `#RRGGBB` input, with live preview.
 - Existing Beta 0.1 settings and skins are preserved; Celsius remains the default.
 - The installation link below still points to the stable Beta 0.1 APK until the new build is tested.
