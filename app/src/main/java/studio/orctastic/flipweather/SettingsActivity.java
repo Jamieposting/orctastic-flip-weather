@@ -23,7 +23,7 @@ public class SettingsActivity extends Activity {
     private final String[] skins={"Stella Red","Classic White","Gloss Black","Emerald Green","Royal Blue","Custom"};
     @Override public void onCreate(Bundle state) {
         super.onCreate(state); p=FlipWidget.prefs(this);regular=getResources().getFont(R.font.clock_regular);bold=getResources().getFont(R.font.clock_bold);
-        ScrollView scroll=new ScrollView(this); LinearLayout col=new LinearLayout(this);col.setOrientation(1);int pad=dp(20);col.setPadding(pad,pad,pad,pad);scroll.addView(col);setContentView(scroll);
+        ScrollView scroll=new ScrollView(this); LinearLayout col=new LinearLayout(this);col.setOrientation(LinearLayout.VERTICAL);int pad=dp(20);col.setPadding(pad,pad,pad,pad);scroll.addView(col);setContentView(scroll);
         TextView title=label("ORCTASTIC\nFlip Weather",24);title.setTypeface(bold);col.addView(title);
         col.addView(label("Beta 0.2  •  Independent Roboto typography",14));
         col.addView(label("Clock skin",17));

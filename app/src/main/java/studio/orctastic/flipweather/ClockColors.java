@@ -20,5 +20,5 @@ final class ClockColors {
         if(!s.matches("[0-9a-fA-F]{6}"))return null;
         return 0xff000000|Integer.parseInt(s,16);
     }
-    static boolean light(int ink){return (Color.red(ink)*299+Color.green(ink)*587+Color.blue(ink)*114)>=128000;}
+    static boolean light(int ink){return Color.luminance(ink) >= 0.179f;}
 }

@@ -57,7 +57,7 @@ final class ClockArt {
         text(digit,x+w/2,cy,size,bold,ink,Paint.Align.CENTER,false);
         fill(0x9b20070c);p.setStrokeWidth(Math.max(1,h*.017f));c.drawLine(x+.8f,y+h*.50f,x+w-.8f,y+h*.50f,p);
         fill(0x48ffffff);p.setStrokeWidth(.65f);c.drawLine(x+1,y+h*.50f+1.2f,x+w-1,y+h*.50f+1.2f,p);
-        if(ampm!=null){float sz=Math.max(7,Math.min(11,h*.12f)),base=y+h-3;fill(ink);p.setTypeface(bold);p.setTextSize(sz);float width=p.measureText(ampm)+5;float left=right?x+w-width-3:x+3;fill(ClockColors.light(ink)?0x99000000:0xcceeeeee);c.drawRoundRect(new RectF(left,base-sz,left+width,base+1),2,2,p);text(ampm,left+width/2,base-1,sz,bold,ink,Paint.Align.CENTER,false);}
+        if(ampm!=null){float sz=Math.max(7,Math.min(11,h*.12f)),base=y+h-3;fill(ink);p.setTypeface(bold);p.setTextSize(sz);float width=p.measureText(ampm)+5;float left=right?x+w-width-3:x+3;fill(ink==Color.WHITE?0x99000000:ink==0xff202124?0xcceeeeee:ClockColors.light(ink)?Color.BLACK:Color.WHITE);c.drawRoundRect(new RectF(left,base-sz,left+width,base+1),2,2,p);text(ampm,left+width/2,base-1,sz,bold,ink,Paint.Align.CENTER,false);}
     }
     private void weather(int code,int day,float x,float y,float r){
         c.save();c.translate(x,y);c.scale(r/20f,r/20f);
