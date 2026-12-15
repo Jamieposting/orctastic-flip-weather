@@ -33,11 +33,12 @@ final class ClockArt {
             case "Gloss Black":skin=new int[]{0xff55585c,0xff191a1d,0xff343639,0xff08090a};break;
             case "Emerald Green":skin=new int[]{0xff2fb882,0xff086148,0xff169a6b,0xff073e2d};break;
             case "Royal Blue":skin=new int[]{0xff568eff,0xff183da2,0xff2e63db,0xff10266c};break;
+            case "Custom":skin=ClockColors.gradient(pref.getInt(ClockColors.PANEL,ClockColors.DEFAULT_PANEL));ink=pref.getInt(ClockColors.DIGITS,ClockColors.DEFAULT_DIGITS);break;
         }
         Date now=new Date();String time=new SimpleDateFormat("hhmm",Locale.UK).format(now),ampm=new SimpleDateFormat("a",Locale.US).format(now);
         float[] xs={5,82,181,258}; boolean right=pref.getBoolean("ampm_right",true);
         for(int i=0;i<4;i++)panel(xs[i],0,76,h,time.substring(i,i+1),skin,ink,(right?i==3:i==0)?ampm:null,right);
-        fill(Color.WHITE);p.setShadowLayer(2,0,1,0xff111111);float r=Math.min(4.4f,h*.045f);c.drawCircle(169.5f,h*.40f,r,p);c.drawCircle(169.5f,h*.67f,r,p);p.clearShadowLayer();
+        fill("Custom".equals(pref.getString("skin","Stella Red"))?ink:Color.WHITE);p.setShadowLayer(2,0,1,0xff111111);float r=Math.min(4.4f,h*.045f);c.drawCircle(169.5f,h*.40f,r,p);c.drawCircle(169.5f,h*.67f,r,p);p.clearShadowLayer();
         float label=Math.min(14,weatherH*.32f), y=h+weatherH*.38f, y2=h+weatherH*.80f;
         String date=new SimpleDateFormat("EEE, d MMMM",Locale.UK).format(now);
         fitText(date,5,y,180,label,regular,Color.WHITE,Paint.Align.LEFT);
@@ -45,7 +46,7 @@ final class ClockArt {
         long last=pref.getLong("updated",0);boolean stale=last>0&&System.currentTimeMillis()-last>2*60*60*1000L;
         String cond=stale?"Stale":pref.getString("condition","Waiting");
         weather(pref.getInt("code",-1),pref.getInt("day",1),205,h+weatherH*.50f,Math.min(19,weatherH*.39f));
-        fitText(pref.getString("temperature","—°"),335,y,99,Math.min(20,weatherH*.44f),bold,Color.WHITE,Paint.Align.RIGHT);
+        fitText(Temperature.display(pref),335,y,99,Math.min(20,weatherH*.44f),bold,Color.WHITE,Paint.Align.RIGHT);
         fitText(cond,335,y2,99,Math.min(13,weatherH*.30f),regular,Color.WHITE,Paint.Align.RIGHT);
     }
     private void panel(float x,float y,float w,float h,String digit,int[] colors,int ink,String ampm,boolean right){
@@ -56,7 +57,7 @@ final class ClockArt {
         text(digit,x+w/2,cy,size,bold,ink,Paint.Align.CENTER,false);
         fill(0x9b20070c);p.setStrokeWidth(Math.max(1,h*.017f));c.drawLine(x+.8f,y+h*.50f,x+w-.8f,y+h*.50f,p);
         fill(0x48ffffff);p.setStrokeWidth(.65f);c.drawLine(x+1,y+h*.50f+1.2f,x+w-1,y+h*.50f+1.2f,p);
-        if(ampm!=null){float sz=Math.max(7,Math.min(11,h*.12f)),base=y+h-3;fill(ink);p.setTypeface(bold);p.setTextSize(sz);float width=p.measureText(ampm)+5;float left=right?x+w-width-3:x+3;fill(ink==Color.WHITE?0x99000000:0xcceeeeee);c.drawRoundRect(new RectF(left,base-sz,left+width,base+1),2,2,p);text(ampm,left+width/2,base-1,sz,bold,ink,Paint.Align.CENTER,false);}
+        if(ampm!=null){float sz=Math.max(7,Math.min(11,h*.12f)),base=y+h-3;fill(ink);p.setTypeface(bold);p.setTextSize(sz);float width=p.measureText(ampm)+5;float left=right?x+w-width-3:x+3;fill(ink==Color.WHITE?0x99000000:ink==0xff202124?0xcceeeeee:ClockColors.light(ink)?Color.BLACK:Color.WHITE);c.drawRoundRect(new RectF(left,base-sz,left+width,base+1),2,2,p);text(ampm,left+width/2,base-1,sz,bold,ink,Paint.Align.CENTER,false);}
     }
     private void weather(int code,int day,float x,float y,float r){
         c.save();c.translate(x,y);c.scale(r/20f,r/20f);

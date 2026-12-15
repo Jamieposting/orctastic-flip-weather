@@ -28,9 +28,10 @@ public class WeatherJob extends JobService {
                 String url=String.format(Locale.US,"https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&current=temperature_2m,weather_code,is_day&timezone=auto",lat,lon);
                 JSONObject current=getJson(url).getJSONObject("current");
                 int code=current.getInt("weather_code"),day=current.optInt("is_day",1);
-                String temp=Math.round(current.getDouble("temperature_2m"))+"°";
+                double tempC=current.getDouble("temperature_2m");
+                String temp=Math.round(tempC)+"°";
                 if(!Thread.currentThread().isInterrupted() && lat.equals(p.getString("lat","53.75")) && lon.equals(p.getString("lon","-2.48"))) {
-                    p.edit().putString("temperature",temp).putString("condition",describe(code)).putInt("code",code).putInt("day",day).putLong("updated",System.currentTimeMillis()).apply();
+                    p.edit().putString("temperature",temp).putString("temperature_c",Double.toString(tempC)).putString("condition",describe(code)).putInt("code",code).putInt("day",day).putLong("updated",System.currentTimeMillis()).apply();
                 }
             } catch(Exception e) { retry=true; }
             final boolean failed=retry;

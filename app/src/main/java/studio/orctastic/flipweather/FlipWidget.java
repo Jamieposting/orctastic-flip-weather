@@ -51,7 +51,7 @@ public class FlipWidget extends AppWidgetProvider {
         if(w<100) w=300; if(h<60) h=140;
         RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.flip_widget);
         v.setImageViewBitmap(R.id.widget_art,ClockArt.draw(c,w,h));
-        v.setContentDescription(R.id.widget_art,new java.text.SimpleDateFormat("hh:mm a",java.util.Locale.UK).format(new java.util.Date())+", "+prefs(c).getString("place","Blackburn")+", "+prefs(c).getString("temperature","Weather unavailable"));
+        v.setContentDescription(R.id.widget_art,new java.text.SimpleDateFormat("hh:mm a",java.util.Locale.UK).format(new java.util.Date())+", "+prefs(c).getString("place","Blackburn")+", "+Temperature.display(prefs(c)));
         Intent open=new Intent(c,SettingsActivity.class);
         PendingIntent click=PendingIntent.getActivity(c,0,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         v.setOnClickPendingIntent(R.id.widget_art,click); manager.updateAppWidget(id,v);

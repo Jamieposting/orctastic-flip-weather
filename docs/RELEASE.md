@@ -1,3 +1,25 @@
+# Orctastic Flip Weather v0.2-beta
+
+A little nostalgia. No adverts. Just a clock.
+
+- Choose Celsius (default), Fahrenheit, both units or Jamie Mode. Jamie Mode uses Fahrenheit from 1 May through 31 October and Celsius otherwise, following your local date.
+- Customise glossy panels and numerals separately with RGB sliders or six-digit hex colours. Preview, reset and apply changes without losing the original five presets.
+- Convert cached Open-Meteo temperatures locally, including readings saved by Beta 0.1.
+
+Install the signed APK over the official Beta 0.1 release to keep your settings. Both versions share the same application ID and signing certificate. Android 8+ is required. Allow Alarms & reminders on Android 12+ for precise updates.
+
+Five host tests passed. Physical installation and MagicOS behaviour remain untested for this build.
+
+SHA-256 for `Orctastic-Flip-Weather-Beta-0.2.apk`
+
+```
+735ec91909b853c0443d9da18c950fc1bde015ceaff1b43204f33d6bc02be5da
+```
+
+Orctastic Studios — Independent Software Division
+
+---
+
 # Orctastic Flip Weather v0.1-beta
 
 A little nostalgia. No adverts. Just a clock.
