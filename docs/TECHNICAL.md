@@ -1,11 +1,12 @@
-# Technical guide — Beta 0.2.1
+# Technical guide — Beta 0.2.2
 
 ## Architecture
 
 | Component | Responsibility |
 | --- | --- |
-| `ClockArt.java` | Renders the static split-flap artwork and cached weather graphics with Android Canvas. |
-| `FlipWidget.java` | AppWidgetProvider, launcher-hosted TextClock via RemoteViews, and independent weather job scheduling. |
+| `ClockArt.java` | Renders the full split-flap artwork, bundled Roboto vector glyphs and cached weather graphics with Android Canvas. |
+| `FlipWidget.java` | AppWidgetProvider; publishes one clock bitmap via RemoteViews and schedules weather separately. |
+| `ClockUpdateService.java` | User-started service, minute-boundary redraw while interactive, relock/wake handling. |
 | `SettingsActivity.java` | Theme, AM/PM placement, top offset, town search and widget placement. |
 | `WeatherJob.java` | HTTPS requests through HttpURLConnection, weather-code mapping and local cache. |
 
@@ -21,9 +22,12 @@ The Custom skin saves separate opaque RGB values for panels and numerals. Six he
 
 - `INTERNET`: weather and town search.
 - `ACCESS_NETWORK_STATE`: network availability for weather jobs.
-- `RECEIVE_BOOT_COMPLETED`: restores scheduling following restart.
+- `RECEIVE_BOOT_COMPLETED`: restores scheduling after restart for installed widgets.
+- `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE`: user-enabled fixed-font clock updates.
 
-The launcher hosts the time display, so minute changes do not require app broadcasts, wakeup alarms, exact-alarm permissions or an ongoing foreground service. The clock catches up on becoming visible and follows the current system time and timezone. Weather still runs on the independent 30-minute JobScheduler cadence (subject to battery policy and available network) or via **Refresh weather**. A separate, approximate half-hour widget refresh updates cached weather and its stale label even without network access. Neither schedule runs the clock.
+The app paints the complete clock, date and AM/PM before sending the image to the launcher. This avoids OEM launcher font substitution and clipping as seen on HONOR. **Start clock updates** enables an Android foreground service which posts a low-importance notification, updates near the minute boundary while the screen is interactive, and catches up after waking, setting the time or moving time zone. It does not hold a wake lock, request exact alarm access or poll weather. The service stops when disabled or when its last widget is removed. Android or manufacturer restrictions can still stop the service; reopen Settings to restart it.
+
+Weather uses the separate network-constrained 30-minute job or **Refresh weather**. A best-effort framework refresh redraws stale data offline.
 
 On Android 15, an explicit system **Force stop** disables the widget until the app opens again. This is [Android’s stopped-state behaviour](https://developer.android.com/about/versions/15/behavior-changes-all#stopped-state), not an ordinary swipe out of Recents.
 

@@ -1,3 +1,11 @@
+# Orctastic Flip Weather v0.2.2-beta
+
+- Fixes the handset-reported HONOR rendering failure in 0.2.1. The launcher now receives one bitmap, not individually formatted text views. Bundled Roboto outlines paint the time, date and AM/PM.
+- Add the Fixed Font widget first, then choose **Start clock updates**. The user-enabled service updates the clock separately from Settings and weather. Screen-off pauses updates until wake.
+- Earlier app data is untouched by the separately installed Fixed Font test build. Android and manufacturer restrictions can still halt background work; physical HONOR testing remains pending.
+
+---
+
 # Orctastic Flip Weather v0.2.1-beta
 
 - Fixes a frozen clock after closing the settings app by moving time updates into the Android launcher. Split-flap styling, clock skins, AM/PM placement and weather settings remain available.

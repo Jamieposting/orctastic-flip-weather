@@ -10,12 +10,9 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
-import android.util.TypedValue;
-import android.view.View;
 import android.widget.RemoteViews;
 
 import java.util.ArrayList;
@@ -28,7 +25,7 @@ public class FlipWidget extends AppWidgetProvider {
     static int[] ids(Context c) { return AppWidgetManager.getInstance(c).getAppWidgetIds(new ComponentName(c,FlipWidget.class)); }
     static void refreshAll(Context c) { for(int id:ids(c)) render(c,id); }
 
-    // Weather updates are intentionally independent of the clock's launcher-owned ticker.
+    // Weather updates are intentionally independent of the fixed-font clock updates.
     static void schedule(Context c, boolean now) {
         JobScheduler scheduler=c.getSystemService(JobScheduler.class);
         ComponentName service=new ComponentName(c,WeatherJob.class);
@@ -67,6 +64,7 @@ public class FlipWidget extends AppWidgetProvider {
         s.cancel(PERIODIC);
         s.cancel(IMMEDIATE);
         cancelLegacyTick(c);
+        ClockUpdateService.stop(c);
     }
     @Override public void onReceive(Context c,Intent i) {
         super.onReceive(c,i);
@@ -109,47 +107,16 @@ public class FlipWidget extends AppWidgetProvider {
 
     static RemoteViews views(Context c,int w,int h) {
         SharedPreferences p=prefs(c);
-        ClockArt.Geometry g=ClockArt.geometry(c,w,h);
-        float unit=w*c.getResources().getDisplayMetrics().density/340f;
-        float height=h*340f/w;
-        int ink=ClockArt.ink(p);
+        long time=System.currentTimeMillis();
         RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.flip_widget);
-        v.setImageViewBitmap(R.id.widget_art,ClockArt.draw(c,w,h));
-        v.setContentDescription(R.id.widget_art,p.getString("place","Blackburn")+", "+Temperature.display(p)+
-                ", "+ClockArt.condition(p));
+        v.setImageViewBitmap(R.id.widget_art,ClockArt.draw(c,w,h,time));
+        String formatted=new java.text.SimpleDateFormat("hh:mm a", java.util.Locale.UK)
+                .format(new java.util.Date(time));
+        v.setContentDescription(R.id.widget_art,formatted+", "+p.getString("place","Blackburn")+
+                ", "+Temperature.display(p)+", "+ClockArt.condition(p));
         Intent open=new Intent(c,SettingsActivity.class);
         PendingIntent click=PendingIntent.getActivity(c,0,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         v.setOnClickPendingIntent(R.id.widget_root,click);
-
-        float center=g.top+g.panelH*.48f;
-        // Packaged Roboto Bold has tabular digits at 1175/2048 em. Set the
-        // inter-glyph advance to one flap pitch so both digits remain centred
-        // on their own panels even when the height limits the font size.
-        float spacing=77/g.digitSize-(1175f/2048f);
-        label(v,R.id.live_hours,unit,height,5,158,center,g.panelH*.95f,g.digitSize,ink);
-        label(v,R.id.live_minutes,unit,height,181,334,center,g.panelH*.95f,g.digitSize,ink);
-        v.setFloat(R.id.live_hours,"setLetterSpacing",spacing);
-        v.setFloat(R.id.live_minutes,"setLetterSpacing",spacing);
-
-        v.setImageViewBitmap(R.id.widget_hinges,ClockArt.hinges(Math.min(unit,1000f/340f),g.panelH));
-        box(v,R.id.widget_hinges,unit,height,0,340,g.top+g.panelH*.5f-3,g.top+g.panelH*.5f+3);
-
-        float pillX=p.getBoolean("ampm_right",true)?331-ClockArt.AMPM_WIDTH:8;
-        label(v,R.id.live_ampm,unit,height,pillX-1,pillX+ClockArt.AMPM_WIDTH+1,
-                g.top+g.panelH-2.5f-g.ampmSize/2,g.ampmSize*1.3f,g.ampmSize,ink);
-        label(v,R.id.live_date,unit,height,5,185,g.top+g.panelH+g.weatherH*.29f,
-                g.dateSize*1.40f,g.dateSize,Color.WHITE);
         return v;
-    }
-    private static void label(RemoteViews v,int id,float unit,float height,float left,float right,
-                              float center,float rowHeight,float size,int color) {
-        v.setTextColor(id,color);
-        v.setTextViewTextSize(id,TypedValue.COMPLEX_UNIT_PX,size*unit);
-        box(v,id,unit,height,left,right,center-rowHeight/2,center+rowHeight/2);
-    }
-    private static void box(RemoteViews v,int id,float unit,float height,float left,float right,float top,float bottom) {
-        v.setViewPadding(id,Math.max(0,Math.round(left*unit)),Math.max(0,Math.round(top*unit)),
-                Math.max(0,Math.round((340-right)*unit)),Math.max(0,Math.round((height-bottom)*unit)));
-        v.setViewVisibility(id,View.VISIBLE);
     }
 }

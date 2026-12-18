@@ -1,32 +1,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:layoutDirection="ltr">
+    android:layout_height="match_parent">
     <ImageView android:id="@+id/widget_art" android:layout_width="match_parent"
         android:layout_height="match_parent" android:scaleType="fitXY"
         android:contentDescription="Orctastic Flip Weather" android:src="@drawable/widget_preview" />
-    <TextClock android:id="@+id/live_hours" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:fontFamily="@font/clock_bold"
-        android:format12Hour="hh" android:format24Hour="hh" android:gravity="center"
-        android:textDirection="ltr" android:includeFontPadding="false"
-        android:singleLine="true" android:visibility="gone" />
-    <TextClock android:id="@+id/live_minutes" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:fontFamily="@font/clock_bold"
-        android:format12Hour="mm" android:format24Hour="mm" android:gravity="center"
-        android:textDirection="ltr" android:includeFontPadding="false"
-        android:singleLine="true" android:visibility="gone" />
-    <ImageView android:id="@+id/widget_hinges" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:scaleType="fitXY"
-        android:importantForAccessibility="no" android:visibility="gone" />
-    <TextClock android:id="@+id/live_ampm" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:fontFamily="@font/clock_bold"
-        android:format12Hour="a" android:format24Hour="a" android:gravity="center"
-        android:textAllCaps="true" android:includeFontPadding="false"
-        android:singleLine="true" android:visibility="gone" />
-    <TextClock android:id="@+id/live_date" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:fontFamily="@font/clock_regular"
-        android:format12Hour="EEE, d MMMM" android:format24Hour="EEE, d MMMM"
-        android:gravity="left|center_vertical" android:includeFontPadding="false"
-        android:singleLine="true" android:ellipsize="end"
-        android:shadowColor="#111111" android:shadowRadius="2" android:shadowDy="1"
-        android:visibility="gone" />
 </FrameLayout>

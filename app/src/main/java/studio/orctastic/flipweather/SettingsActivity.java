@@ -19,13 +19,36 @@ import java.text.DateFormat;
 import java.util.Date;
 
 public class SettingsActivity extends Activity {
-    private SharedPreferences p; private TextView status; private Typeface regular,bold;
+    private SharedPreferences p; private TextView status, clockStatus; private Button clockToggle; private Typeface regular,bold;
     private final String[] skins={"Stella Red","Classic White","Gloss Black","Emerald Green","Royal Blue","Custom"};
     @Override public void onCreate(Bundle state) {
         super.onCreate(state); p=FlipWidget.prefs(this);regular=getResources().getFont(R.font.clock_regular);bold=getResources().getFont(R.font.clock_bold);
         ScrollView scroll=new ScrollView(this); LinearLayout col=new LinearLayout(this);col.setOrientation(LinearLayout.VERTICAL);int pad=dp(20);col.setPadding(pad,pad,pad,pad);scroll.addView(col);setContentView(scroll);
         TextView title=label("ORCTASTIC\nFlip Weather",24);title.setTypeface(bold);col.addView(title);
         col.addView(label("Independent Roboto typography",14));
+        clockToggle=button("Start clock updates");
+        col.addView(clockToggle);
+        clockStatus=label("",13);
+        col.addView(clockStatus);
+        clockToggle.setOnClickListener(v->{
+            if(ClockUpdateService.isRunning()){
+                p.edit().putBoolean(ClockUpdateService.KEY_ENABLED,false).apply();
+                ClockUpdateService.stop(this);
+            } else {
+                if(FlipWidget.ids(this).length==0){
+                    Toast.makeText(this,"Add the Fixed Font widget first, then return here",Toast.LENGTH_LONG).show();
+                    return;
+                }
+                p.edit().putBoolean(ClockUpdateService.KEY_ENABLED,true).apply();
+                if(!ClockUpdateService.start(this)){
+                    p.edit().putBoolean(ClockUpdateService.KEY_ENABLED,false).apply();
+                    Toast.makeText(this,"Android did not start clock updates. Try again here.",Toast.LENGTH_LONG).show();
+                }
+            }
+            clockToggle.postDelayed(this::showClockStatus,400);
+            clockToggle.postDelayed(this::showClockStatus,1200);
+        });
+        showClockStatus();
         col.addView(label("Clock skin",17));
         Spinner spinner=new Spinner(this);ArrayAdapter<String> adapter=new ArrayAdapter<String>(this,android.R.layout.simple_spinner_item,skins){
             @Override public View getView(int pos,View old,android.view.ViewGroup parent){View v=super.getView(pos,old,parent);if(v instanceof TextView)((TextView)v).setTypeface(regular);return v;}
@@ -76,12 +99,26 @@ public class SettingsActivity extends Activity {
         Button refresh=button("Refresh weather");col.addView(refresh);refresh.setOnClickListener(v->{FlipWidget.schedule(this,true);Toast.makeText(this,"Weather refresh requested",Toast.LENGTH_SHORT).show();});
         Button add=button("Add to home screen");col.addView(add);add.setOnClickListener(v->{AppWidgetManager m=AppWidgetManager.getInstance(this);if(m.isRequestPinAppWidgetSupported()){boolean sent=m.requestPinAppWidget(new ComponentName(this,FlipWidget.class),null,null);if(!sent)Toast.makeText(this,"Use your launcher widget picker",Toast.LENGTH_LONG).show();}else new AlertDialog.Builder(this).setMessage("Long-press your home screen, choose Widgets, then Orctastic Flip Weather.").setPositiveButton("OK",null).show();});
         status=label("",13);col.addView(status);showStatus();
-        col.addView(label("Clock time follows your phone. Weather refreshes separately in the background and may be delayed by battery or network restrictions. Location search: GeoNames via Open-Meteo. Weather data: Open-Meteo.com. No GPS permission. No advertising. Clock always uses 12-hour time with AM/PM.",13));
+        col.addView(label("The widget paints its own bundled font. Weather refreshes separately in the background and may be delayed by battery or network restrictions. Location search: GeoNames via Open-Meteo. Weather data: Open-Meteo.com. No GPS permission. No advertising. Clock always uses 12-hour time with AM/PM.",13));
         p.registerOnSharedPreferenceChangeListener(listener);
         FlipWidget.schedule(this,true);
     }
     private final SharedPreferences.OnSharedPreferenceChangeListener listener=(prefs,key)->{if(status!=null)runOnUiThread(this::showStatus);};
-    @Override protected void onResume(){super.onResume();FlipWidget.refreshAll(this);if(status!=null)showStatus();}
+    @Override protected void onResume(){
+        super.onResume();
+        FlipWidget.refreshAll(this);
+        if(p.getBoolean(ClockUpdateService.KEY_ENABLED,false)) ClockUpdateService.start(this);
+        if(status!=null)showStatus();
+        showClockStatus();
+        clockToggle.postDelayed(this::showClockStatus,900);
+    }
+    private void showClockStatus(){
+        boolean running=ClockUpdateService.isRunning();
+        clockToggle.setText(running?"Stop clock updates":"Start clock updates");
+        clockStatus.setText(running?
+            "Clock updates are on. You can close this window.":
+            "Add the home-screen widget, then tap Start clock updates. Android keeps the clock running separately from this window.");
+    }
     @Override protected void onDestroy(){if(p!=null)p.unregisterOnSharedPreferenceChangeListener(listener);super.onDestroy();}
     private void showStatus(){long last=p.getLong("updated",0);status.setText(p.getString("place","Blackburn")+"  •  "+Temperature.display(p)+" "+p.getString("condition","Waiting")+"\n"+(last==0?"No weather data yet":"Updated: "+DateFormat.getDateTimeInstance().format(new Date(last))));}
     private void find(String query,Button search){if(query.isEmpty())return;search.setEnabled(false);
