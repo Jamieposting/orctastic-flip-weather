@@ -1,3 +1,14 @@
+# Orctastic Flip Weather v0.2.1-beta
+
+- Fixes a frozen clock after closing the settings app by moving time updates into the Android launcher. Split-flap styling, clock skins, AM/PM placement and weather settings remain available.
+- Removes the exact-alarm permission and the Settings shortcut for enabling it.
+- Weather refresh is separate from timekeeping. The existing network-constrained 30-minute job remains subject to Android power management, and manual weather refresh is still available.
+- Android 15 disables the widget after an explicit **Force stop** until the app is reopened. Closing or swiping away the settings app is different.
+
+Android 8+ is required. In-place installation requires the same signing certificate as the installed version; a differently signed APK cannot replace an existing install without removing it and resetting settings. See the delivery note for verification of the distributed APK.
+
+---
+
 # Orctastic Flip Weather v0.2-beta
 
 A little nostalgia. No adverts. Just a clock.

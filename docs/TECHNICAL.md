@@ -1,15 +1,15 @@
-# Technical guide — Beta 0.2
+# Technical guide — Beta 0.2.1
 
 ## Architecture
 
 | Component | Responsibility |
 | --- | --- |
-| `ClockArt.java` | Renders panels, text and original weather graphics to a bitmap with Android Canvas. |
-| `FlipWidget.java` | AppWidgetProvider, RemoteViews updates, minute-boundary alarms and weather job scheduling. |
+| `ClockArt.java` | Renders the static split-flap artwork and cached weather graphics with Android Canvas. |
+| `FlipWidget.java` | AppWidgetProvider, launcher-hosted TextClock via RemoteViews, and independent weather job scheduling. |
 | `SettingsActivity.java` | Theme, AM/PM placement, top offset, town search and widget placement. |
 | `WeatherJob.java` | HTTPS requests through HttpURLConnection, weather-code mapping and local cache. |
 
-Native Java; no third-party application libraries declared. Android Gradle Plugin 8.7.3, Gradle 8.9, Java 17, compile SDK 35, target SDK 34, minimum SDK 26. The project includes Roboto Regular and Bold and their upstream licence. The widget uses shared preferences across widget instances. Weather jobs target a 30-minute interval; Android may defer them. Cached data is marked stale after two hours.
+Native Java; no third-party application libraries declared. Android Gradle Plugin 8.7.3, Gradle 8.9, Java 17, compile SDK 35, target SDK 34, minimum SDK 26. The project includes Roboto Regular and Bold and their upstream licence. The widget uses shared preferences across widget instances. Weather jobs target a 30-minute interval; Android may defer them. A widget redraw marks cached readings over two hours old as stale.
 
 ## Temperature and colours
 
@@ -21,14 +21,15 @@ The Custom skin saves separate opaque RGB values for panels and numerals. Six he
 
 - `INTERNET`: weather and town search.
 - `ACCESS_NETWORK_STATE`: network availability for weather jobs.
-- `SCHEDULE_EXACT_ALARM`: precise minute updates where Android permits them.
 - `RECEIVE_BOOT_COMPLETED`: restores scheduling following restart.
 
-The widget uses non-wakeup alarms and no continuous animation or foreground service. The time may lag when exact alarms are unavailable or the device is idle. If it does, check alarms/reminders access, open settings to refresh, and review launcher/manufacturer background restrictions.
+The launcher hosts the time display, so minute changes do not require app broadcasts, wakeup alarms, exact-alarm permissions or an ongoing foreground service. The clock catches up on becoming visible and follows the current system time and timezone. Weather still runs on the independent 30-minute JobScheduler cadence (subject to battery policy and available network) or via **Refresh weather**. A separate, approximate half-hour widget refresh updates cached weather and its stale label even without network access. Neither schedule runs the clock.
+
+On Android 15, an explicit system **Force stop** disables the widget until the app opens again. This is [Android’s stopped-state behaviour](https://developer.android.com/about/versions/15/behavior-changes-all#stopped-state), not an ordinary swipe out of Recents.
 
 ## Releasing and verifying
 
-The existing compiled APK's SHA-256:
+Historical Beta 0.2 APK SHA-256 (not the 0.2.1 build):
 
 ```
 735ec91909b853c0443d9da18c950fc1bde015ceaff1b43204f33d6bc02be5da

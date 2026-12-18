@@ -2,4 +2,4 @@
     android:minWidth="250dp" android:minHeight="105dp" android:minResizeWidth="180dp" android:minResizeHeight="90dp"
     android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical"
     android:initialLayout="@layout/flip_widget" android:previewImage="@drawable/widget_preview"
-    android:widgetCategory="home_screen" android:updatePeriodMillis="0" />
+    android:widgetCategory="home_screen" android:updatePeriodMillis="1800000" />

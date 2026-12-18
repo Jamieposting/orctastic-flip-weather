@@ -4,6 +4,11 @@
 
 Orctastic Flip Weather is an independent, native Android home-screen widget inspired by the split-flap weather clocks of the early smartphone era. Built by Orctastic Studios for people who miss the look of HTC Sense but not the baggage of modern widget apps. Not affiliated with HTC.
 
+## Beta 0.2.1
+
+- The home-screen launcher keeps the time ticking when the settings app is closed. The widget still uses its bundled Roboto fonts, not the phone’s chosen font.
+- No **Alarms & reminders** permission is needed. Weather is refreshed separately and may still be delayed by Android battery restrictions or network availability.
+
 ## Beta 0.2
 
 - Celsius, Fahrenheit, both units, or Jamie Mode (Fahrenheit 1 May–31 October; Celsius otherwise).
@@ -22,12 +27,12 @@ Orctastic Flip Weather is an independent, native Android home-screen widget insp
 
 ## Install
 
-1. [Download the Beta 0.2 APK](https://github.com/Jamieposting/orctastic-flip-weather/releases/download/v0.2-beta/Orctastic-Flip-Weather-Beta-0.2.apk). Android 8.0 (API 26) or later is required.
-2. Open the APK and follow Android's installation prompts. If necessary, temporarily allow installation from the app you used to open the APK.
-3. Open **Orctastic Flip Weather**, select your town and skin, and enable precise clock updates if prompted.
+1. Open the supplied Beta 0.2.1 APK on an Android 8.0 (API 26) or later device.
+2. Follow Android's installation prompts. If necessary, temporarily allow installation from the app you used to open the APK.
+3. Open **Orctastic Flip Weather**, select your town and skin, or keep your existing settings if Android installs the build as an update.
 4. Tap **Add to home screen**, or long-press your launcher and select **Widgets → Orctastic Flip Weather**. Resize to suit your layout. Tap the widget to change settings.
 
-On Android 12+, allow **Alarms & reminders** for accurate minute-boundary updates. Manufacturer battery restrictions may delay updates; see [technical guide](docs/TECHNICAL.md).
+On Android 15, explicitly choosing **Force stop** in system settings disables app widgets until you reopen the app. Ordinary closing or swiping away the settings app is not Force stop. See the [technical guide](docs/TECHNICAL.md).
 
 ## Build from source
 
@@ -47,7 +52,7 @@ Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativ
 
 ## Status
 
-Install directly over the [original Beta 0.1 release](https://github.com/Jamieposting/orctastic-flip-weather/releases/tag/v0.1-beta) to keep settings. Both releases use the same certificate. Debug builds use different keys. Physical-device testing of Beta 0.2 is pending.
+Android updates preserve existing settings and widget placement when the APK has the same package and signing certificate as the installed version. Debug or independently signed builds cannot replace the official release in place. If you receive the separately labelled **Orctastic Flip Weather Preview** build, it installs alongside the official app. Add the Preview widget separately and reselect your preferred settings there. You don’t need to uninstall the original.
 
 Project code is licensed under the [MIT licence](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [release notes](docs/RELEASE.md).
 
