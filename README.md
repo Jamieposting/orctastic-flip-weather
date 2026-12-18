@@ -1,8 +1,12 @@
 # Orctastic Flip Weather
 
-**A little nostalgia. No adverts. Just a clock.**
+**Keep your handwriting font. Your clock has its own.**
 
-Orctastic Flip Weather is an independent, native Android home-screen widget inspired by the split-flap weather clocks of the early smartphone era. Built by Orctastic Studios for people who miss the look of HTC Sense but not the baggage of modern widget apps. Not affiliated with HTC.
+Orctastic Flip Weather is an open-source **Android flip clock and weather widget that doesn’t use your system font**. Its split-flap clock paints the time, date and AM/PM in bundled Roboto, so the digits stay readable when you choose a custom handwriting font for the rest of your phone.
+
+The Fixed Font beta was tested on an HONOR 400 Smart running MagicOS (Android 15), with a handwriting font enabled. The clock kept ticking after the settings app was closed. It also has adjustable panel and digit colours, local weather, and no ads or accounts.
+
+A little nostalgia from Orctastic Studios, inspired by classic HTC Sense clocks. Not affiliated with HTC.
 
 ## Beta 0.2.2
 
